@@ -14,9 +14,9 @@
 
 ## إعداد Cloudflare Secrets
 احتفظ أو أعد ضبط الأسرار التالية في إعدادات Worker (لا تضعها في GitHub):
-- `PASSWORD_HASH`: SHA-256 لكلمة المرور مع اللاحقة `:ZD-FORENSICS:v1`.
+- `PASSWORD_HASH`: SHA-256 لكلمة المرور مع اللاحقة `:ZDTRACE:v1`.
   ```bash
-  node -e "const c=require('crypto');process.stdout.write(c.createHash('sha256').update(process.argv[1]+':ZD-FORENSICS:v1').digest('hex'))" 'YOUR-TEAM-PASSWORD'
+  node -e "const c=require('crypto');process.stdout.write(c.createHash('sha256').update(process.argv[1]+':ZDTRACE:v1').digest('hex'))" 'YOUR-TEAM-PASSWORD'
   ```
 - `SESSION_SECRET`: سر عشوائي طويل لا يقل عن 32 بايت.
 - `VT_API_KEY` اختياري: VirusTotal.
