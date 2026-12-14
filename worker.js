@@ -23,5 +23,5 @@ if(req.method==="POST"&&p==="/api/logout")return new Response("{}",{headers:{"co
 if(req.method==="GET"&&p==="/api/me")return valid(req,env)?json({ok:true}):json({error:"unauthorized"},401);
 if(p.startsWith("/api/scan-")){if(!await valid(req,env))return json({error:"يلزم تسجيل الدخول"},401);if(req.method!=="POST")return json({error:"Method not allowed"},405);const b=await req.json().catch(()=>({}));if(p==="/api/scan-hash")return scanHash(b,env);if(p==="/api/scan-url")return scanUrl(b,env)}
 if(p.startsWith("/api/"))return json({error:"المسار غير موجود"},404);
-return new Response(APP_HTML,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-cache","x-content-type-options":"nosniff"}});
+if(env.ASSETS){const asset=await env.ASSETS.fetch(req);if(asset.status!==404)return asset;}return new Response(APP_HTML,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-cache","x-content-type-options":"nosniff"}});
 }};
